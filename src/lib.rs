@@ -4,3 +4,5 @@
 
 pub mod manifest;
 pub mod dispatch;
+
+pub mod check;

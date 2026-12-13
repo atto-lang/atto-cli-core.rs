@@ -7,3 +7,5 @@ Initial implementation: strict v1 CLI TOML parsing and validation compatible wit
 Run `cargo test --locked` and `cargo test --release --locked`. The fixture reproduces the launcher build descriptor. The candidate lockfile is derived from the exact 18-package dependency closure of the launcher lock at the recorded baseline, with registry versions and checksums preserved. Cargo acceptance of that lock and Rust 1.78 compatibility remain to be verified by executed CI. Qualified consumer integration is follow-up work. This is a library, not a CLI repository, so it does not advertise a root CLI manifest or executable.
 
 Follow [organization governance](https://github.com/atto-lang/.github/blob/main/AGENTS.md).
+
+The check-verdict module normalizes observed compiler status and error diagnostic presence, and folds per-file outcomes using a three-element ordered algebra. It preserves the launcher's existing 0/1/2 distinction and rejects an empty batch. It is not itself a compiler or diagnostic parser.
