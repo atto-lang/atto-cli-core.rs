@@ -27,3 +27,11 @@ jobs:
         run: |
           rustup toolchain install 1.78.0 --profile minimal
           cargo +1.78.0 test --locked
+
+      - name: Install Z3 for reference contract proof
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y z3
+          z3 --version
+      - name: Check verdict proof and mutation controls
+        run: bash formal/qualify-check-verdict.sh
