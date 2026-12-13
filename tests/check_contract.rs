@@ -45,3 +45,28 @@ fn batch_fails_closed() {
     assert_eq!(aggregate([Rejected, NoVerdict, Accepted].into_iter()), NoVerdict);
     assert_eq!(aggregate([NoVerdict, Accepted, Rejected].into_iter()).exit_code(), 2);
 }
+
+#[test]
+fn all_batches_through_six_files() {
+    let states = [Accepted, Rejected, NoVerdict];
+    for len in 0..=6u32 {
+        for mut encoded in 0..3usize.pow(len) {
+            let batch: Vec<_> = (0..len)
+                .map(|_| {
+                    let verdict = states[encoded % 3];
+                    encoded /= 3;
+                    verdict
+                })
+                .collect();
+            let expected = if batch.is_empty() || batch.contains(&NoVerdict) {
+                NoVerdict
+            } else if batch.contains(&Rejected) {
+                Rejected
+            } else {
+                Accepted
+            };
+            assert_eq!(aggregate(batch.iter().copied()), expected);
+            assert_eq!(aggregate(batch.iter().rev().copied()), expected);
+        }
+    }
+}
