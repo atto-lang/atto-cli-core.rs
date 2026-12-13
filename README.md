@@ -9,3 +9,11 @@ Run `cargo test --locked` and `cargo test --release --locked`. The fixture repro
 Follow [organization governance](https://github.com/atto-lang/.github/blob/main/AGENTS.md).
 
 The check-verdict module normalizes observed compiler status and error diagnostic presence, and folds per-file outcomes using a three-element ordered algebra. It preserves the launcher's existing 0/1/2 distinction and rejects an empty batch. It is not itself a compiler or diagnostic parser.
+
+## CLI contract
+
+This is a shared Rust library, not a standalone CLI. The candidate layout explicitly exempts pure libraries from `cli/` and a CLI descriptor. The shared selection, manifest and verdict APIs implement bounded host contracts; consumers must still qualify process, installer, platform and backend behavior. Do not mistake reference decisions or the check algebra for actual compiler results.
+
+### Specification and qualification
+
+Candidate v1 sources: [commands](https://github.com/atto-lang/atto-cli-spec.md/blob/35de2dfed406db2ad4b74a78ce99ae7b6ff81362/spec/commands-v1.md), [dispatch](https://github.com/atto-lang/atto-cli-spec.md/blob/35de2dfed406db2ad4b74a78ce99ae7b6ff81362/spec/dispatch-v1.md), [manifest/distribution](https://github.com/atto-lang/atto-cli-spec.md/blob/35de2dfed406db2ad4b74a78ce99ae7b6ff81362/spec/cli-manifest-v1.md), [Rust repository layout](https://github.com/atto-lang/atto-cli-spec.md/blob/35de2dfed406db2ad4b74a78ce99ae7b6ff81362/spec/repository-layout-v1.md), [conformance](https://github.com/atto-lang/atto-cli-spec.md/blob/35de2dfed406db2ad4b74a78ce99ae7b6ff81362/spec/conformance-v1.md), [check verdicts](https://github.com/atto-lang/atto-cli-spec.md/blob/35de2dfed406db2ad4b74a78ce99ae7b6ff81362/spec/check-verdict-v1.md). Record unsupported and not-executed cases explicitly; requirements are not release evidence.
