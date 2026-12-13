@@ -1,13 +1,16 @@
 //! Source-observed component identity only; not release admission or resolution.
 //! The launcher remains the authority for pinned catalog entries.
-pub const LAUNCHER_BASELINE: &str = "f6a14b2622889d90c0a857e4d9839e2c5d0f21fd";
+pub const LAUNCHER_BASELINE: &str = "d0b687afb793dad0aebe69ed79eddb0df5551f3f";
 pub const COMPONENTS: &[(&str, &str)] = &[
     ("build", "atto-build"),
     ("compiler", "attoc"),
     ("coverage", "atto-coverage"),
+    ("debug", "atto-debug"),
     ("debugger", "atto-debugger"),
+    ("format", "atto-format"),
     ("gen", "atto-gen"),
     ("index", "atto-index"),
+    ("replay", "atto-replay"),
     ("run", "atto-run"),
     ("runtime", "oreslang-compiler"),
     ("test", "atto-test"),
