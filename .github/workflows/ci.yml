@@ -21,5 +21,9 @@ jobs:
           test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
           test -z "$(git status --porcelain)"
           git rev-parse HEAD^{tree}
-      - run: cargo test
-      - run: cargo test --release
+      - run: cargo test --locked
+      - run: cargo test --release --locked
+      - name: Check launcher minimum Rust version
+        run: |
+          rustup toolchain install 1.78.0 --profile minimal
+          cargo +1.78.0 test --locked

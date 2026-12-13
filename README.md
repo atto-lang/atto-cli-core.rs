@@ -4,6 +4,6 @@ Shared Rust contracts for AttoLang CLI components. The launcher remains [atto-cl
 
 Initial implementation: strict v1 CLI TOML parsing and validation compatible with the current launcher projector; explicit Unix/Windows Zed projection; pure generic extension selection, local fallback and exit normalization. These APIs do not spawn processes, provision packages, install tools, parse guest permissions, or authenticate repositories. The existing launcher is not yet wired to them. The source baseline is atto-cli commit 7e09d18a458210896627ecb0efac2f2a845563e1.
 
-Run `cargo test` and `cargo test --release`. The fixture reproduces the launcher build descriptor. Direct dependencies are pinned; a resolved dependency lock and qualified consumer integration are follow-up work. This is a library, not a CLI repository, so it does not advertise a root CLI manifest or executable.
+Run `cargo test --locked` and `cargo test --release --locked`. The fixture reproduces the launcher build descriptor. The candidate lockfile is derived from the exact 18-package dependency closure of the launcher lock at the recorded baseline, with registry versions and checksums preserved. Cargo acceptance of that lock and Rust 1.78 compatibility remain to be verified by executed CI. Qualified consumer integration is follow-up work. This is a library, not a CLI repository, so it does not advertise a root CLI manifest or executable.
 
 Follow [organization governance](https://github.com/atto-lang/.github/blob/main/AGENTS.md).
